@@ -13,6 +13,8 @@ var mealsRouter = require('./app_server/routes/meals');
 var roomsRouter = require('./app_server/routes/rooms');
 var usersRouter = require('./app_server/routes/users');
 var newsRouter = require('./app_server/routes/news');
+var apiRouter = require('./app_server/routes/api');
+require('./app_server/models/db');
 
 var app = express();
 
@@ -37,6 +39,7 @@ app.use('/rooms', roomsRouter);
 app.use('/travel', travelRouter);
 app.use('/users', usersRouter);
 app.use('/news', newsRouter);
+app.use('/api', apiRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
