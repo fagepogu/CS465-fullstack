@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Website template by freewebsitetemplates.com -->
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>Travel | Travlr Getaways</title>
+	<link rel="stylesheet" href="css/style.css" type="text/css">
+</head>
+<body>
+	<div id="background">
+		<div id="page">
+			{{> header }}
+			<div id="contents">
+				<div class="box">
+					<div>
+						<div class="body">
+							<h1>Travel</h1>
+							<form class="travel-filters" method="get" action="/travel">
+								<label>Destination <input type="search" name="search" value="{{search}}"></label>
+								<label>Maximum price <input type="number" name="maxPrice" min="0" step=".01" value="{{maxPrice}}"></label>
+								<button type="submit">Search travel</button>
+							</form>
+							<ul id="sites">
+								{{#each trips}}
+								<li>
+									<img src="images/{{this.image}}" alt="">
+									<h2>{{this.name}}</h2>
+									{{{this.description}}}
+									<p>{{this.length}} · {{this.resort}} · ${{this.perPerson}} per person</p>
+									<a class="travel-book-placeholder" href="#">Book Trip</a>
+								</li>
+								{{else}}
+								<li>No trips match your search.</li>
+								{{/each}}
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		{{> footer }}
+	</div>
+</body>
+</html>

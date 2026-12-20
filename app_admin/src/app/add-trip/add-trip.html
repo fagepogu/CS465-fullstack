@@ -1,0 +1,25 @@
+<div class="col-md-4">
+<a routerLink="/">Back to Travel</a>
+<h2 class="text-center">Add a Trip</h2>
+@if (error) { <p role="alert">{{ error }}</p> }
+@if (loaded) {
+  <form [formGroup]="addForm" (ngSubmit)="onSubmit()">
+    <fieldset>
+      <legend>Trip details</legend>
+      <label>ID <input class="form-control" formControlName="code" required></label>
+      <label>Destination <input class="form-control" formControlName="name" required></label>
+      <div class="length">
+        <label>Nights <input class="form-control" type="number" formControlName="nights" min="0" step="1" required></label>
+        <label>Days <input class="form-control" type="number" formControlName="days" min="1" step="1" required></label>
+      </div>
+      <label>Start Date <input class="form-control" type="date" formControlName="start" required></label>
+      <label>Resort <input class="form-control" formControlName="resort" required></label>
+      <label>Per Person <input class="form-control" formControlName="perPerson" type="number" min="0" step=".01" required></label>
+      <label>Category <select class="form-select" formControlName="category"><option>Beaches</option><option>Cruises</option><option>Mountains</option></select></label>
+      <label>Image Name <input class="form-control" formControlName="image" required></label>
+      <label>Description <textarea class="form-control" formControlName="description" rows="3" required></textarea></label>
+      <button class="btn btn-info" [disabled]="saving">Save</button>
+    </fieldset>
+  </form>
+}
+</div>

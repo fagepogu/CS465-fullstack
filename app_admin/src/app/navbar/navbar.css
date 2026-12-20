@@ -1,0 +1,12 @@
+.navbar {
+  padding: 0.75rem 1rem;
+}
+
+.navbar-brand img {
+  max-height: 48px;
+  width: auto;
+}
+
+.navbar-end {
+  margin-left: auto;
+}

@@ -1,0 +1,6 @@
+fieldset { display: grid; gap: .75rem; }
+legend { font-size: 1.15rem; }
+label { display: grid; gap: .25rem; }
+.length { display: flex; flex-wrap: wrap; gap: 1rem; }
+.length input { width: 6rem; }
+button { justify-self: start; }

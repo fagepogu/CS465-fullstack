@@ -1,0 +1,26 @@
+<div class="row">
+  <div class="col-12">
+    <a class="btn btn-info" routerLink="/add-trip">Add Trip</a>
+    <div class="d-flex flex-wrap gap-2 align-items-center my-3">
+      <div class="btn-group" role="group" aria-label="Travel categories">
+        @for (tab of categories; track tab) {
+          <button class="btn btn-outline-info" [class.active]="category === tab" [attr.aria-pressed]="category === tab"
+            (click)="category = tab; page = 1">{{ tab }} ({{ count(tab) }})</button>
+        }
+      </div>
+      <input class="form-control w-auto" type="search" aria-label="Search travel" placeholder="Search travel"
+        [(ngModel)]="query" (ngModelChange)="page = 1">
+    </div>
+  </div>
+  @if (message) { <p role="status">{{ message }}</p> }
+  @for (trip of visible; track trip._id) {
+    <div class="col-md-4">
+      <app-trip-card class="card-deck mt-2" [trip]="trip" [removing]="removing.has(trip._id)"
+        (removeTrip)="remove($event)"></app-trip-card>
+    </div>
+  } @empty { <p>No matching trips.</p> }
+</div>
+<div class="d-flex justify-content-end gap-2 my-3">
+  <button class="btn btn-outline-secondary" [disabled]="page === 1" (click)="page = page - 1">Previous</button>
+  <button class="btn btn-outline-secondary" [disabled]="page * pageSize >= filtered.length" (click)="page = page + 1">Next</button>
+</div>

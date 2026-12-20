@@ -1,0 +1,21 @@
+{
+  "GALR210214": {
+    "origin": "Miami",
+    "flight": { "name": "Gale Reef flight", "seatclass": "Economy", "price": 240 },
+    "cruise": { "name": "Gale Reef cruise", "cabintype": "Ocean view", "price": 360 },
+    "totalmiles": 850,
+    "stopover": ""
+  },
+  "DAWR210315": {
+    "origin": "Miami",
+    "flight": { "name": "Dawson’s Reef flight", "seatclass": "Economy", "price": 320 },
+    "totalmiles": 1200,
+    "stopover": ""
+  },
+  "CLAR210621": {
+    "origin": "Miami",
+    "cruise": { "name": "Claire’s Reef cruise", "cabintype": "Balcony", "price": 490 },
+    "totalmiles": 0,
+    "stopover": ""
+  }
+}

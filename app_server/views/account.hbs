@@ -1,0 +1,17 @@
+{{> portfolioStart}}
+<main class="portfolio"><section class="paper">
+  <h1>{{title}}</h1>
+  {{#if error}}<p role="alert">{{error}}</p>{{/if}}
+  <form method="post" action="{{#if signup}}/signup{{else}}/login{{/if}}">
+    {{#if signup}}<label>Name <input required name="name" autocomplete="name"></label>{{/if}}
+    <label>Email <input required name="email" type="email" autocomplete="email"></label>
+    <label>Password <input required name="password" type="password" autocomplete="{{#if signup}}new-password{{else}}current-password{{/if}}" {{#if signup}}minlength="8"{{/if}} maxlength="256"></label>
+    {{#if signup}}
+      <label>Re-type password <input required name="confirmation" type="password" autocomplete="new-password"></label>
+      <button>Sign up</button>
+    {{else}}
+      <button>Login</button><a href="/signup">Sign up</a>
+    {{/if}}
+  </form>
+</section></main>
+{{> portfolioEnd}}
